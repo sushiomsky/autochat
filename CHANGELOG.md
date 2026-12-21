@@ -2,6 +2,19 @@
 
 All notable changes to AutoChat will be documented in this file.
 
+## [5.1.0] - 2026-12-21 - Per-site Configuration
+
+### Added
+- Settings are stored automatically per domain and restored when the popup opens on that site
+- Marked input, send button, message container and send method are stored per domain, so several tabs on different sites work at once
+- Daily message limit is counted per domain
+
+### Changed
+- Default English and Spanish farming phrases are now neutral and fit any conversation
+
+### Fixed
+- Message container selector was not restored after a page reload
+
 ## [4.5.4] - 2025-12-18 - Documentation & Release Edition
 
 ### Added

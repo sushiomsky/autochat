@@ -1,139 +1,63 @@
-Hola
-Buenos días
-Buenas tardes
-Buenas noches
-Qué tal
-Cómo estás
-Cómo te va
-Mucho gusto
-Encantado
-Gracias
-De nada
-Por favor
-Perdón
-Disculpa
-Lo siento
-No hay problema
-Claro
-Vale
-Ok
-Entiendo
-Perfecto
+Interesante
+Ya veo
+Entendido
+Tiene sentido
+Justo
+Buen punto
+Cierto
+Es verdad
+De acuerdo
+Anotado
 Genial
-Excelente
-Muy bien
+Qué bien
+Vale
 Bien
-Mal
-Sí
-Si
-No
+Perfecto
+Suena bien
+Gracias
+Muchas gracias
+No te preocupes
+Todo bien
+Claro
+Por supuesto
+Definitivamente
+Exacto
+Totalmente
+Hmm
+Hmm, interesante
+Vaya
+¿En serio?
+Guau
+Ah, ya veo
+Eso tiene sentido
+Es interesante
+Es un buen punto
+Qué bueno
+Lo entiendo
+Estoy de acuerdo
+Yo también lo creo
+Igualmente
+Bueno saber
+Gracias por compartir
+Gracias por la info
+Te lo agradezco
+Bien dicho
+No está mal
+Me parece bien
+A ver
+Ya veremos
 Quizás
 Tal vez
-Posiblemente
 Probablemente
-Seguro
-De acuerdo
-Estoy de acuerdo
-No estoy de acuerdo
-Tienes razón
-Correcto
-Exacto
-Eso es
-Así es
-Por supuesto
-Desde luego
-Sin duda
-Definitivamente
-Absolutamente
-Totalmente
-Me parece bien
-Suena bien
-Está bien
-jaja
-jeje
-lol
-:)
-:(
-Qué interesante
-Qué bien
-Qué mal
-Qué pena
-Qué suerte
-Qué raro
-Qué extraño
-Me alegro
-Me gusta
-No me gusta
-Me encanta
-Me fascina
-Increíble
-Impresionante
-Maravilloso
-Fantástico
-Espectacular
-Hermoso
-Precioso
-Bonito
-Lindo
-Feo
-Horrible
-Terrible
-Malo
-Bueno
-Regular
-Más o menos
-Gracias por compartir
-Te lo agradezco
-Eso ayuda
-Buen punto
-Entiendo
-Te entiendo
-Ya veo
-Ah vale
-Ah ok
-Entendido
-Recibido
-Lo haré
-Luego hablamos
-Hasta luego
-Hasta pronto
-Nos vemos
-Adiós
-Chau
-Cuídate
-Que tengas un buen día
-Buena suerte
-Saludos
-Un abrazo
-Besos
-Hablamos
-Vuelvo enseguida
-Un momento
-Espera
-Dame un momento
-Un segundo
-Lo siento
-Mi error
-Mis disculpas
-Perdona
-Tranquilo
-No te preocupes
-No pasa nada
-Todo bien
-Sin problema
-Felicidades
-Felicitaciones
-Bien hecho
+¿Qué piensas?
+¿Alguna idea?
+¿Cómo así?
+¿Por qué?
+Cuéntame más
+Sigue
 Buen trabajo
-Sigue así
-Lo lograste
-Qué piensas?
-Y tú?
-Qué opinas?
-Alguna idea?
-Sugerencias?
-Consejos?
-Recomendaciones?
-Dudas?
-Preguntas?
-Comentarios?
+jaja
+:)
+👍
+🙂
+😊

@@ -1,215 +1,89 @@
-Hi
-Hello
-Hey
-How are you?
-Good morning
-Good afternoon
-Good evening
-What's up?
-How's it going?
-Nice to meet you
-Great to hear from you
-Thanks
-Thank you
-You're welcome
-No problem
-Sure thing
-Sounds good
-Ok
-Okay
-Got it
-I see
-Makes sense
 Interesting
+I see
+Got it
+Makes sense
+Fair enough
+Good point
+Right
+True
+Indeed
+Agreed
+Noted
 Cool
 Nice
-Awesome
 Great
-Perfect
-Exactly
-Right
-Yes
-Yeah
-Yep
-No
-Nope
-Not really
-Maybe
-Perhaps
-Probably
-I think so
-I don't think so
-I agree
-I disagree
-Fair enough
-Could be
-Possibly
-Definitely
-Absolutely
-Totally
-For sure
-Of course
+Awesome
+Okay
+Alright
+Sounds good
+Thanks
+Thank you
+No worries
+All good
 Sure
-Indeed
-True
-False
-Correct
-Incorrect
+Absolutely
+Definitely
+For sure
+Exactly
+Totally
+Okay then
+Hmm
+Hmm, interesting
+Oh nice
+Oh really?
+Really?
+Wow
+Ah, I see
+That makes sense
+That's true
+That's interesting
+That's a good point
+That's fair
+That's cool
+That's great
+I get it
+I understand
+I agree
+I think so too
+I was thinking the same
+Same here
+Same
+Likewise
+Good to know
+Thanks for sharing
+Thanks for the info
+Appreciate it
+Nice one
+Well said
+Good stuff
+Not bad
+Pretty good
+Sounds fun
+Sounds great
+Sounds like a plan
+Works for me
+Fine by me
+Let's see
+We'll see
+Time will tell
+Could be
+Maybe
+Possibly
+Probably
+Perhaps
+What do you think?
+Any thoughts?
+How so?
+Why is that?
+Tell me more
+Go on
+Keep going
+Keep it up
+Well done
+Good job
 lol
 haha
-lmao
-hehe
 :)
-:(
-Thanks for sharing
-I appreciate it
-That helps
-Good point
-I understand
-Got you
-Roger that
-Copy that
-Will do
-On it
-Noted
-Alright
-Fine
-Works for me
-Agreed
-Let me know
-Keep me posted
-Talk soon
-Catch you later
-See you
-Bye
-Goodbye
-Take care
-Have a good day
-Have a nice day
-Good luck
-Best wishes
-Cheers
-Later
-Peace
-Brb
-Be right back
-Gtg
-Gotta go
-One sec
-Just a moment
-Hold on
-Give me a minute
-Sorry
-My bad
-Apologies
-Excuse me
-Pardon me
-No worries
-Don't worry about it
-It's fine
-All good
-No biggie
-Happens
-It's okay
-Not a problem
-Congratulations
-Congrats
-Well done
-Nice work
-Good job
-Keep it up
-You got this
-Way to go
-Excellent
-Fantastic
-Amazing
-Wonderful
-Brilliant
-Impressive
-Outstanding
-Splendid
-Remarkable
-Extraordinary
-Phenomenal
-Incredible
-Superb
-Fabulous
-Terrific
-Marvelous
-Magnificent
-Spectacular
-Stunning
-Beautiful
-Lovely
-Gorgeous
-Delightful
-Charming
-Pleasant
-Enjoyable
-Fun
-Exciting
-Thrilling
-Interesting
-Fascinating
-Intriguing
-Captivating
-Engaging
-Compelling
-Thought-provoking
-Eye-opening
-Mind-blowing
-Surprising
-Unexpected
-Unusual
-Odd
-Strange
-Weird
-Bizarre
-Curious
-Peculiar
-Unique
-Different
-Special
-Rare
-Uncommon
-Exceptional
-Remarkable
-Notable
-Noteworthy
-Significant
-Important
-Crucial
-Essential
-Vital
-Critical
-Necessary
-Needed
-Required
-Mandatory
-Obligatory
-Compulsory
-What do you think?
-How about you?
-What about you?
-Your thoughts?
-Any ideas?
-Suggestions?
-Recommendations?
-Advice?
-Tips?
-Thoughts?
-Opinions?
-Views?
-Perspectives?
-Insights?
-Feedback?
-Comments?
-Questions?
-Concerns?
-Issues?
-Problems?
-Challenges?
-Difficulties?
-Obstacles?
-Barriers?
-Hurdles?
+👍
+🙂
+😊
