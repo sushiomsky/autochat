@@ -182,6 +182,7 @@ const defaultProfile = {
   settings: {}
 };
 let currentAccount = 'default';
+let siteHost = null;
 let accounts = { 'default': defaultProfile };
 let activeLocks = {}; // profileId -> userId (if locked by someone else)
 
@@ -235,6 +236,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ===== UPDATE FUNCTIONS =====
 
+async function getSendSettings() {
+  const host = await getSiteHost();
+  const stored = await new Promise(resolve => {
+    chrome.storage.local.get(['sendMethod', 'sendButtonSelector', 'siteSelectors'], resolve);
+  });
+  return { ...stored, ...((host && stored.siteSelectors?.[host]) || {}) };
+}
+
 async function updateInputStatus() {
   const tab = await getActiveTab();
   if (!tab?.id) return;
@@ -254,7 +263,10 @@ async function updateInputStatus() {
   }
 
   // Update message container status
-  chrome.storage.local.get(['messageContainerSelector'], (data) => {
+  const host = await getSiteHost();
+  const siteSel = await new Promise((resolve) => chrome.storage.local.get(['siteSelectors'], (d) => resolve((host && d.siteSelectors?.[host]) || {})));
+  chrome.storage.local.get(['messageContainerSelector'], (stored) => {
+    const data = { ...stored, ...siteSel };
     if (elements.messageContainerStatus) {
       if (data && data.messageContainerSelector) {
         elements.messageContainerStatus.textContent = '✅ Message container marked';
@@ -267,7 +279,8 @@ async function updateInputStatus() {
   });
 
   // Update send method UI
-  chrome.storage.local.get(['sendMethod', 'sendButtonSelector'], (data) => {
+  chrome.storage.local.get(['sendMethod', 'sendButtonSelector'], (stored) => {
+    const data = { ...stored, ...siteSel };
     const method = data.sendMethod || 'enter';
     if (elements.sendMethod) elements.sendMethod.value = method;
     if (elements.markSendButton) {
@@ -482,6 +495,13 @@ elements.markMessageContainer?.addEventListener('click', async () => {
 // Send method change
 elements.sendMethod?.addEventListener('change', (e) => {
   const method = e.target.value;
+  if (siteHost) {
+    chrome.storage.local.get(['siteSelectors'], (d) => {
+      const all = d.siteSelectors || {};
+      all[siteHost] = { ...(all[siteHost] || {}), sendMethod: method };
+      chrome.storage.local.set({ siteSelectors: all });
+    });
+  }
   chrome.storage.local.set({ sendMethod: method }, () => {
     if (elements.markSendButton) {
       elements.markSendButton.style.display = method === 'click' ? 'inline-block' : 'none';
@@ -506,9 +526,7 @@ document.getElementById('sendOnce')?.addEventListener('click', async () => {
     return;
   }
 
-  const { sendMethod, sendButtonSelector } = await new Promise(resolve => {
-    chrome.storage.local.get(['sendMethod', 'sendButtonSelector'], resolve);
-  });
+  const { sendMethod, sendButtonSelector } = await getSendSettings();
   if ((sendMethod || 'enter') === 'click' && !sendButtonSelector) {
     showNotification('Please mark a Send button or switch method to Enter.', false);
     return;
@@ -546,9 +564,7 @@ document.getElementById('startAutoSend')?.addEventListener('click', async () => 
   }
 
   // Validate send method if needed
-  const { sendMethod, sendButtonSelector } = await new Promise(resolve => {
-    chrome.storage.local.get(['sendMethod', 'sendButtonSelector'], resolve);
-  });
+  const { sendMethod, sendButtonSelector } = await getSendSettings();
   if ((sendMethod || 'enter') === 'click' && !sendButtonSelector) {
     showNotification('Please mark a Send button or switch method to Enter.', false);
     return;
@@ -2047,8 +2063,24 @@ elements.accountSelect?.addEventListener('change', (e) => {
 
 // ===== LOAD/SAVE SETTINGS =====
 
-function loadSettings() {
-  chrome.storage.local.get([
+/**
+ * Returns the hostname of the active tab, or null when unavailable (e.g. chrome:// pages)
+ * @returns {Promise<string|null>}
+ */
+async function getSiteHost() {
+  try {
+    const tab = await getActiveTab();
+    const url = new URL(tab?.url || '');
+    return /^https?:$/.test(url.protocol) ? url.hostname : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+async function loadSettings() {
+  siteHost = await getSiteHost();
+  return new Promise((resolve) => chrome.storage.local.get([
+    'siteSettings',
     'messageList',
     'sendMode',
     'minInterval',
@@ -2072,7 +2104,11 @@ function loadSettings() {
     'notificationsEnabled',
     'notificationSound',
     'theme'
-  ], (data) => {
+  ], (stored) => {
+    // Per-site settings override the global ones for the current domain
+    const siteConfig = (siteHost && stored.siteSettings?.[siteHost]) || null;
+    const data = { ...stored, ...(siteConfig || {}) };
+    if (siteConfig) chrome.storage.local.set(siteConfig);
     if (data.messageList) elements.messageList.value = data.messageList;
     if (data.sendMode) elements.sendMode.value = data.sendMode;
     if (data.minInterval) elements.minInterval.value = data.minInterval;
@@ -2160,7 +2196,8 @@ function loadSettings() {
         elements.cloudSyncStatus.textContent = `Last synced: ${timeStr}`;
       }
     }
-  });
+    resolve();
+  }));
 }
 
 function saveSettings() {
@@ -2172,6 +2209,15 @@ function saveSettings() {
 
   // Also save to storage for immediate use
   chrome.storage.local.set(settings);
+
+  // Remember the configuration for this domain
+  if (siteHost) {
+    chrome.storage.local.get(['siteSettings'], (data) => {
+      const { theme, ...siteConfig } = settings; // theme stays global
+      const siteSettings = { ...(data.siteSettings || {}), [siteHost]: siteConfig };
+      chrome.storage.local.set({ siteSettings });
+    });
+  }
 }
 
 // Auto-save on input
@@ -3068,7 +3114,7 @@ document.getElementById('openHelp')?.addEventListener('click', () => {
   updateAccountSelect();
   await updateInputStatus();
   await updateStats();
-  loadSettings();
+  await loadSettings();
   await loadDefaultPhrasesFromFile();
   await loadCustomPhrases();
   // Chat logging event handlers
@@ -3126,7 +3172,7 @@ document.getElementById('openHelp')?.addEventListener('click', () => {
       const allPhrases = [...customPhrases, ...defaultPhrases];
       if (allPhrases.length > 0) {
         elements.messageList.value = allPhrases.join('\n');
-        chrome.storage.local.set({ messageList: elements.messageList.value });
+        saveSettings();
       }
     }
   });

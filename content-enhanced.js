@@ -30,6 +30,20 @@ let templateVariablesEnabled = true;
 let sendConfirmTimeoutMs = 3000; // default 3s
 let messageContainerSelector = null;
 
+/**
+ * Persists a marked selector for this site only, so tabs on different
+ * domains don't overwrite each other's selectors.
+ * @param {string} key - Selector key (e.g. 'chatInputSelector')
+ * @param {string} value - CSS selector
+ */
+function saveSiteSelector(key, value) {
+  chrome.storage.local.get(['siteSelectors'], (data) => {
+    const all = data.siteSelectors || {};
+    all[location.hostname] = { ...(all[location.hostname] || {}), [key]: value };
+    chrome.storage.local.set({ siteSelectors: all });
+  });
+}
+
 // Mention detection state
 let mentionDetectionEnabled = false;
 let mentionKeywords = []; // keywords/username to watch for
@@ -266,8 +280,24 @@ function isWithinActiveHours() {
   }
 }
 
-// Check daily limit
+let messagesSentDate = new Date().toDateString();
+
+// Persist today's message count for this domain only
+function saveSiteDailyCount() {
+  chrome.storage.local.get(['siteDailyCounts'], (data) => {
+    const all = data.siteDailyCounts || {};
+    all[location.hostname] = { date: messagesSentDate, count: messagesSentToday };
+    chrome.storage.local.set({ siteDailyCounts: all });
+  });
+}
+
+// Check daily limit (counted per domain)
 function checkDailyLimit() {
+  const today = new Date().toDateString();
+  if (messagesSentDate !== today) {
+    messagesSentDate = today;
+    messagesSentToday = 0;
+  }
   if (dailyLimit === 0) return true; // No limit
   return messagesSentToday < dailyLimit;
 }
@@ -828,7 +858,7 @@ function startMarkingMode() {
       chatInputSelector = getElementSelector(target);
       console.log('[AutoChat] Input field marked:', chatInputSelector);
 
-      chrome.storage.local.set({ chatInputSelector });
+      saveSiteSelector('chatInputSelector', chatInputSelector);
 
       markingMode = false;
       document.removeEventListener('mouseover', hoverHandler, true);
@@ -890,7 +920,7 @@ function startMarkingSendButtonMode() {
 
       sendButtonSelector = getElementSelector(target);
       console.log('[AutoChat] Send button marked:', sendButtonSelector);
-      chrome.storage.local.set({ sendButtonSelector });
+      saveSiteSelector('sendButtonSelector', sendButtonSelector);
 
       markingSendButtonMode = false;
       document.removeEventListener('mouseover', hoverHandler, true);
@@ -952,7 +982,7 @@ function startMarkingMessageContainerMode() {
 
     messageContainerSelector = getElementSelector(target);
     console.log('[AutoChat] Message container marked:', messageContainerSelector);
-    chrome.storage.local.set({ messageContainerSelector });
+    saveSiteSelector('messageContainerSelector', messageContainerSelector);
 
     document.removeEventListener('mouseover', hoverHandler, true);
     document.removeEventListener('click', clickHandler, true);
@@ -1162,7 +1192,9 @@ async function sendMessage(text, retries = 3) {
       // Wait and confirm the message was actually sent (input cleared)
       const confirmed = await confirmMessageSent(inputEl, text, sendConfirmTimeoutMs);
       if (confirmed) {
+        checkDailyLimit(); // rolls the counter over at midnight
         messagesSentToday++;
+        saveSiteDailyCount();
         totalMessagesSent++;
         chrome.runtime.sendMessage({
           action: 'incrementMessageCount',
@@ -1351,6 +1383,8 @@ function stopAutoSend() {
 
 // Load saved settings
 chrome.storage.local.get([
+  'siteSelectors',
+  'siteDailyCounts',
   'chatInputSelector',
   'sendMethod',
   'sendButtonSelector',
@@ -1362,7 +1396,10 @@ chrome.storage.local.get([
   'mentionReplyMessages',
   'chatLoggingEnabled',
   'manualDetectionEnabled'
-], (data) => {
+], (stored) => {
+  // Selectors marked on this domain take precedence over legacy global ones
+  const data = { ...stored, ...(stored.siteSelectors?.[location.hostname] || {}) };
+  if (data.messageContainerSelector) messageContainerSelector = data.messageContainerSelector;
   if (data.chatInputSelector) {
     chatInputSelector = data.chatInputSelector;
     console.log('[AutoChat] Loaded selector:', chatInputSelector);
@@ -1370,13 +1407,13 @@ chrome.storage.local.get([
   sendMethod = data.sendMethod || 'enter';
   sendButtonSelector = data.sendButtonSelector || null;
 
-  messagesSentToday = data.messagesSentToday || 0;
+  const siteCount = stored.siteDailyCounts?.[location.hostname];
+  messagesSentToday = siteCount && siteCount.date === messagesSentDate ? siteCount.count : 0;
   totalMessagesSent = data.totalMessagesSent || 0;
 
   // Reset daily counter if new day
   const today = new Date().toDateString();
   if (data.lastResetDate !== today) {
-    messagesSentToday = 0;
     chrome.storage.local.set({
       messagesSentToday: 0,
       lastResetDate: today
